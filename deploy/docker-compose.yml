@@ -39,23 +39,17 @@ services:
       Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
     volumes:
       - dpkeys:/keys
-
-  caddy:
-    image: caddy:2
-    restart: unless-stopped
-    depends_on:
-      - app
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+    networks:
+      default:
+      proxy:
+        # HTTPS dělá sdílený Caddy v /opt/proxy (repo GarageRemote, složka proxy/).
+        aliases:
+          - hlasovanisvj-app
 
 volumes:
   pgdata:
   dpkeys:
-  caddy_data:
-  caddy_config:
+
+networks:
+  proxy:
+    external: true

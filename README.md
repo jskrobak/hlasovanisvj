@@ -41,7 +41,8 @@ nemá být dostupná přímo, jen přes proxy.
 ## Nasazení (produkce)
 
 Produkce běží na `skrobak.net` (ARM64) v Docker Compose v `/opt/hlasovanisvj`:
-PostgreSQL, aplikace (image se builduje na serveru) a Caddy s automatickým HTTPS.
+PostgreSQL a aplikace (image se builduje na serveru). HTTPS dělá sdílený Caddy v `/opt/proxy`
+(repo GarageRemote, složka `proxy/`), aplikace je v jeho docker síti `proxy` pod jménem `hlasovanisvj-app`.
 Hlavní doména je `https://schuzesvj.cz`; `schuzesvj.eu` a `www.schuzesvj.eu` na ni přesměrují.
 
 - Jednorázová příprava serveru: `ssh root@skrobak.net 'bash -s' < deploy/server-setup.sh`
